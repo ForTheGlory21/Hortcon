@@ -467,6 +467,11 @@ h1 em {
   object-position: center 25%;
 }
 
+/* on phones the video card is a full-width square, so the whole action fits */
+.service-grid li.clip {
+  aspect-ratio: 1;
+}
+
 .service-grid div {
   position: absolute;
   inset: auto 0 0 0;

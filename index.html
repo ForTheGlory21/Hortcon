@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Exo+2:ital,wght@1,700;1,800&family=Kaushan+Script&display=swap" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Change the number after ?v= every time style.css changes, so browsers never pair this page with an old saved copy of the styles -->
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -74,17 +75,17 @@
       <div><h3>Gutter Cleaning</h3><p>Clear gutters that protect your home from water damage.</p></div>
     </li>
     <li>
-      <!-- silent 3-second clip that loops like a moving photo; the poster shows until it loads -->
-      <video src="imgs/pressure-washing-clip.mp4" poster="imgs/pressure-washing-clip.jpg" autoplay muted loop playsinline aria-label="Pressure washing a concrete driveway"></video>
-      <div><h3>Pressure Washing</h3><p>Driveways, paths and pavers brought back to clean.</p></div>
+      <img src="imgs/solar-cleaning.jpg" alt="Clean solar panels on a green roof" loading="lazy" />
+      <div><h3>Solar Panel Cleaning</h3><p>Clean panels look better and work better.</p></div>
     </li>
     <li>
       <img src="imgs/garden-edging.jpg" alt="Stepping stone path set in white pebbles beside a lawn" loading="lazy" />
       <div><h3>Stepping Stones</h3><p>Pathways that make the whole yard stand out.</p></div>
     </li>
-    <li>
-      <img src="imgs/solar-cleaning.jpg" alt="Clean solar panels on a green roof" loading="lazy" />
-      <div><h3>Solar Panel Cleaning</h3><p>Clean panels look better and work better.</p></div>
+    <li class="clip">
+      <!-- silent 3-second clip that loops like a moving photo; the poster shows until it loads -->
+      <video src="imgs/pressure-washing-clip.mp4" poster="imgs/pressure-washing-clip.jpg" autoplay muted loop playsinline aria-label="Pressure washing a concrete driveway"></video>
+      <div><h3>Pressure Washing</h3><p>Driveways, paths and pavers brought back to clean.</p></div>
     </li>
   </ul>
 
@@ -131,9 +132,9 @@
         <option>Garden Renovation</option>
         <option>Mowing and Garden Maintenance</option>
         <option>Gutter Cleaning</option>
-        <option>Pressure Washing</option>
-        <option>Stepping Stones</option>
         <option>Solar Panel Cleaning</option>
+        <option>Stepping Stones</option>
+        <option>Pressure Washing</option>
         <option>Other</option>
       </select>
     </label>

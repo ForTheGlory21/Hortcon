@@ -37,7 +37,7 @@ A reference for what the site does, what it still needs, and the style rules to 
    - **Buttons** (`.hero-actions`): "Call Steve 0421 848 046" (`tel:` link) and "Get a quote" (scrolls to the form).
 3. **Ticker** (`.ticker`) — slanted green band scrolling the services listed on the trailer. The two `<p>` lines must stay identical or the loop shows a gap.
 4. **Trust strip** (`.trust`) — three short reasons to pick Steve.
-5. **Services** (`#services`, cream) — six photo tiles (`.service-grid`): two columns on phones with the first and last tile full width, three columns from 768px. Under them, `.also` lists the extra services from the trailer as chips. The Pressure Washing tile is a silent 3-second video (`imgs/pressure-washing-clip.mp4`) that loops like a moving photo; `imgs/pressure-washing-clip.jpg` is its first frame, shown until the video loads.
+5. **Services** (`#services`, cream) — six photo tiles (`.service-grid`): two columns on phones with the first and last tile full width, three columns from 768px. Under them, `.also` lists the extra services from the trailer as chips. The last tile, Pressure Washing, is a silent 3-second video (`imgs/pressure-washing-clip.mp4`) that loops like a moving photo; `imgs/pressure-washing-clip.jpg` is its first frame, shown until the video loads. Its `<li>` has the class `clip`, which makes it a full-width square on phones so the whole action fits.
 6. **Our work** (`#work`, striped lawn with grass blades along the top) — tilted polaroids (`.polaroids`) with handwritten captions. Swipe sideways on phones; a four-column grid from 768px.
 7. **How it works** (`.steps`, cream) — three numbered steps.
 8. **Quote form** (`#quote`, deep green with a slanted top) — name (required), phone (required), service dropdown, job description, yellow submit button.
@@ -130,6 +130,7 @@ Three colours are written out inside SVGs because they can't read variables: the
 - Class names are lowercase and hyphenated. States are extra classes (`.in`, `.success`, `.error`).
 - Write mobile styles first. Overrides go in the `@media (min-width: 768px)` and `@media (min-width: 1000px)` blocks at the bottom.
 - JavaScript stays inline at the end of `index.html`, inside the `DOMContentLoaded` handler, in plain vanilla JS.
+- **Stylesheet version:** `index.html` loads `style.css?v=3`. Raise that number every time `style.css` changes. Browsers keep a saved copy of the stylesheet, and without a new number a returning visitor can get the new page with the old styles (this is what made the video show only a corner of itself in Dec 2026).
 - `html` has `overflow-x: hidden` and `body` has `overflow-x: clip`. Keep both: the ivy and ticker poke past the screen edge, and without these phones widen the page and push the bottom bar off screen.
 
 ---
@@ -159,5 +160,6 @@ Three colours are written out inside SVGs because they can't read variables: the
 - [ ] No sideways scrolling on a phone, and the bottom bar's two buttons both fit
 - [ ] New images are real JPEG/PNG files, under 300 KB, in `imgs/`, with hyphenated names and their own `alt` text
 - [ ] **New or removed services are updated in both the tiles and the form dropdown, with identical names**
+- [ ] If `style.css` changed, the `?v=` number on its link in `index.html` was raised
 - [ ] The quote form was **not** submitted as a test
 - [ ] Every changed file is uploaded to GitHub, including new images
