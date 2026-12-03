@@ -74,7 +74,8 @@
       <div><h3>Gutter Cleaning</h3><p>Clear gutters that protect your home from water damage.</p></div>
     </li>
     <li>
-      <img src="imgs/pressurewash1.jpg" alt="Pressure washing a concrete driveway beside a garden bed" loading="lazy" />
+      <!-- silent 3-second clip that loops like a moving photo; the poster shows until it loads -->
+      <video src="imgs/pressure-washing-clip.mp4" poster="imgs/pressure-washing-clip.jpg" autoplay muted loop playsinline aria-label="Pressure washing a concrete driveway"></video>
       <div><h3>Pressure Washing</h3><p>Driveways, paths and pavers brought back to clean.</p></div>
     </li>
     <li>
@@ -174,6 +175,14 @@ document.addEventListener("DOMContentLoaded", () => {
     el.classList.add("rv");
     reveal.observe(el);
   });
+
+  // People who ask their phone for less motion get the still poster instead of the looping clip.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video").forEach(video => {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
 
   // Mower: --p runs from 0 at the top of the page to 1 at the bottom.
   const root = document.documentElement;

@@ -37,7 +37,7 @@ A reference for what the site does, what it still needs, and the style rules to 
    - **Buttons** (`.hero-actions`): "Call Steve 0421 848 046" (`tel:` link) and "Get a quote" (scrolls to the form).
 3. **Ticker** (`.ticker`) — slanted green band scrolling the services listed on the trailer. The two `<p>` lines must stay identical or the loop shows a gap.
 4. **Trust strip** (`.trust`) — three short reasons to pick Steve.
-5. **Services** (`#services`, cream) — six photo tiles (`.service-grid`): two columns on phones with the first and last tile full width, three columns from 768px. Under them, `.also` lists the extra services from the trailer as chips.
+5. **Services** (`#services`, cream) — six photo tiles (`.service-grid`): two columns on phones with the first and last tile full width, three columns from 768px. Under them, `.also` lists the extra services from the trailer as chips. The Pressure Washing tile is a silent 3-second video (`imgs/pressure-washing-clip.mp4`) that loops like a moving photo; `imgs/pressure-washing-clip.jpg` is its first frame, shown until the video loads.
 6. **Our work** (`#work`, striped lawn with grass blades along the top) — tilted polaroids (`.polaroids`) with handwritten captions. Swipe sideways on phones; a four-column grid from 768px.
 7. **How it works** (`.steps`, cream) — three numbered steps.
 8. **Quote form** (`#quote`, deep green with a slanted top) — name (required), phone (required), service dropdown, job description, yellow submit button.
@@ -51,7 +51,7 @@ A reference for what the site does, what it still needs, and the style rules to 
   - While it sends, the button reads "Sending..." and is disabled.
   - On success, the form clears and "Thanks! Steve will be in touch soon." appears (`.form-status.success`).
   - On failure, a red message asks them to call, with a tap-to-call link (`.form-status.error`).
-- **Reduced motion:** if the visitor's phone is set to reduce motion, every animation is switched off and the page is still.
+- **Reduced motion:** if the visitor's phone is set to reduce motion, every animation is switched off, the video stays on its still poster, and the page is still.
 
 ---
 
@@ -115,6 +115,7 @@ Three colours are written out inside SVGs because they can't read variables: the
 - Filenames are lowercase and hyphenated, in `imgs/`.
 - Every image has `alt` text describing what's in the photo.
 - Don't use photos showing other businesses' signs or phone numbers.
+- **Video:** short clips only (a few seconds), converted to MP4 (H.264) with the sound removed, about 540px wide and under 300 KB. Use `<video autoplay muted loop playsinline>` with a `poster` image and an `aria-label`. Phones only autoplay video that is muted and has `playsinline`.
 
 ### Voice and copy
 - Friendly, plain and practical. Short sentences, no jargon, Australian spelling.
@@ -145,7 +146,7 @@ Three colours are written out inside SVGs because they can't read variables: the
 - Before/after pairs for pressure washing and solar cleaning.
 
 ### Unused files in `imgs/`
-`pressure-washing.jpg` (stock photo) and `pressurewash2.jpg` are no longer shown on the page.
+`pressure-washing.jpg` (stock photo), `pressurewash1.jpg` and `pressurewash2.jpg` are no longer shown on the page.
 
 ---
 
